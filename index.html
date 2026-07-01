@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>July Fourth Trip 2026 — Brandon & Candice in Missoula, MT</title>
+<meta name="description" content="Brandon & Candice's 4th of July weekend in Missoula, Montana — interactive itinerary, challenge board, live map, and social sharing.">
+<meta property="og:title" content="July Fourth Trip 2026 🏔 Brandon & Candice in Missoula">
+<meta property="og:description" content="First time out west. Montana mountains. Family. Steaks. Hot springs. Follow along live — #JulyFourthTrip2026">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="July Fourth Trip 2026 🏔 Brandon & Candice in Missoula">
+<meta name="twitter:description" content="First time out west. Montana mountains. Family. Steaks. Hot springs. Follow along live — #JulyFourthTrip2026">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+:root{--bg:#181815;--card:#22221E;--card2:#2A2A25;--border:#3A3A34;--gold:#E8A838;--gold2:#B8842A;--sky:#6BA3BE;--pine:#5B8A5A;--cream:#F0EDE4;--muted:#8A8A7E;--danger:#C4614A;--kava:#9B6FBD;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+.hero{padding:52px 24px 28px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(232,168,56,.09) 0%,transparent 68%);pointer-events:none}
+.h-eye{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500}
+.h-title{font-family:var(--serif);font-size:clamp(42px,12vw,70px);line-height:1.0;font-weight:700;margin-bottom:5px}
+.h-sub{font-family:var(--serif);font-size:clamp(17px,5vw,25px);font-style:italic;color:var(--gold);margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:24px}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--muted)}
+.chip.g{color:var(--gold);border-color:rgba(232,168,56,.3)}
+.bounce{font-size:20px;color:var(--muted);animation:bnc 2s infinite}
+@keyframes bnc{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.mtns{display:block;width:100%;line-height:0}
+.nav{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:0 0 auto;padding:12px 12px;text-align:center;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);cursor:pointer;border:none;border-bottom:2px solid transparent;font-family:var(--sans);font-weight:500;background:none;transition:all .2s;white-space:nowrap}
+.nb.on{color:var(--gold);border-bottom-color:var(--gold)}
+.sec{display:none;padding:20px 15px 60px;max-width:640px;margin:0 auto}
+.sec.on{display:block}
+.eye{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:4px}
+.dh{font-family:var(--serif);font-size:clamp(24px,7vw,34px);font-weight:700;line-height:1.1;margin-bottom:3px}
+.ds{font-size:13px;color:var(--muted);margin-bottom:14px}
+.divr{text-align:center;margin:26px 0 18px;position:relative}
+.divr::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border)}
+.divr span{position:relative;background:var(--bg);padding:0 15px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.loc{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:11px;transition:border-color .2s}
+.loc:hover{border-color:rgba(232,168,56,.35)}
+.lt{font-size:11px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.sr{display:inline-flex;align-items:center;gap:4px;background:rgba(232,168,56,.09);border:1px solid rgba(232,168,56,.2);border-radius:6px;padding:3px 8px;font-size:12px;color:var(--gold);margin-bottom:6px}
+.ln{font-family:var(--serif);font-size:21px;font-weight:700;margin-bottom:5px}
+.lx{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:7px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:9px;font-size:12px;font-family:var(--sans);font-weight:500;cursor:pointer;text-decoration:none;transition:opacity .15s;border:none;white-space:nowrap}
+.btn:active{opacity:.7}
+.bm{background:var(--gold);color:#181815}
+.bc{background:var(--card2);color:var(--sky);border:1px solid var(--border)}
+.bcp{background:var(--card2);color:var(--cream);border:1px solid var(--border)}
+.big{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff}
+.bfb{background:#1877F2;color:#fff}
+.bwa{background:#25D366;color:#fff}
+.bkv{background:rgba(155,111,189,.2);color:var(--kava);border:1px solid rgba(155,111,189,.35)}
+.al{border-radius:9px;padding:10px 13px;font-size:13px;line-height:1.5;margin-bottom:9px}
+.aw{background:rgba(196,97,74,.1);border:1px solid rgba(196,97,74,.3);color:#E8846A}
+.at{background:rgba(91,138,90,.1);border:1px solid rgba(91,138,90,.3);color:#82C080}
+.ag{background:rgba(232,168,56,.08);border:1px solid rgba(232,168,56,.25);color:var(--gold)}
+.ak{background:rgba(155,111,189,.1);border:1px solid rgba(155,111,189,.3);color:var(--kava)}
+.arr{background:linear-gradient(135deg,rgba(232,168,56,.09),rgba(107,163,190,.05));border:1px solid rgba(232,168,56,.25);border-radius:13px;padding:20px;text-align:center;margin-bottom:18px}
+.arr-i{font-size:38px;margin-bottom:9px}
+.arr h3{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:7px}
+.arr p{font-size:13px;color:var(--muted);line-height:1.6}
+/* CHALLENGES */
+.ch-top{text-align:center;margin-bottom:18px}
+.ch-t{font-family:var(--serif);font-size:32px;font-weight:700;margin-bottom:5px}
+.ch-s{font-size:13px;color:var(--muted)}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;text-align:center;margin-bottom:14px}
+.sn{font-family:var(--serif);font-size:52px;font-weight:700;color:var(--gold);line-height:1}
+.sl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.bw{background:var(--card);border:1px solid var(--border);border-radius:7px;height:8px;overflow:hidden;margin-bottom:5px}
+.bf{height:100%;background:linear-gradient(90deg,var(--pine),var(--gold));border-radius:7px;transition:width .4s}
+.bm2{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:18px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:all .2s;margin-bottom:8px;user-select:none;-webkit-tap-highlight-color:transparent}
+.cc.dn{border-color:var(--pine);background:rgba(91,138,90,.07)}
+.cc:active{transform:scale(.985)}
+.ccb{width:29px;height:29px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;transition:all .2s}
+.cc.dn .ccb{background:var(--pine);border-color:var(--pine)}
+.cbd{flex:1;min-width:0}
+.ce{font-size:17px;margin-bottom:1px}
+.cn{font-size:14px;font-weight:500;margin-bottom:2px}
+.cc.dn .cn{text-decoration:line-through;color:var(--muted)}
+.cd{font-size:12px;color:var(--muted);line-height:1.4}
+.cp{font-size:14px;font-weight:700;color:var(--gold);flex-shrink:0}
+/* NATURE */
+.ni{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px;text-align:center;margin-bottom:18px}
+.ni h3{font-family:var(--serif);font-size:24px;margin-bottom:7px}
+.ni p{font-size:13px;color:var(--muted);line-height:1.55}
+.nc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 15px;display:flex;align-items:flex-start;gap:13px;cursor:pointer;margin-bottom:8px;transition:all .2s;user-select:none;-webkit-tap-highlight-color:transparent}
+.nc.dn{border-color:var(--sky);background:rgba(107,163,190,.06)}
+.nc:active{transform:scale(.985)}
+.nci{font-size:26px;flex-shrink:0;width:36px;text-align:center;margin-top:2px}
+.nb2{flex:1;min-width:0}
+.nn{font-size:15px;font-weight:600;margin-bottom:2px}
+.nc.dn .nn{text-decoration:line-through;color:var(--muted)}
+.nd{font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:6px}
+.bdg{display:inline-flex;align-items:center;font-size:10px;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:5px}
+.be{background:rgba(91,138,90,.13);color:var(--pine);border:1px solid rgba(91,138,90,.3)}
+.bsc{background:rgba(107,163,190,.13);color:var(--sky);border:1px solid rgba(107,163,190,.3)}
+.nck{width:23px;height:23px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;margin-top:2px;transition:all .2s}
+.nc.dn .nck{background:var(--sky);border-color:var(--sky)}
+/* KAVA */
+.kv-hero{background:linear-gradient(135deg,rgba(155,111,189,.12),rgba(91,138,90,.06));border:1px solid rgba(155,111,189,.25);border-radius:13px;padding:20px;text-align:center;margin-bottom:18px}
+.kv-hero h2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:5px}
+.kv-hero p{font-size:13px;color:var(--muted);line-height:1.55}
+.claude-box{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px;margin-bottom:14px}
+.claude-box h3{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:6px}
+.claude-box p{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+.prompt-card{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:9px;cursor:pointer;transition:border-color .2s}
+.prompt-card:hover{border-color:var(--gold)}
+.prompt-card h4{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:3px}
+.prompt-card p{font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:0}
+/* CANNABIS */
+.cn-hero{background:linear-gradient(135deg,rgba(91,138,90,.12),rgba(91,138,90,.04));border:1px solid rgba(91,138,90,.25);border-radius:13px;padding:20px;text-align:center;margin-bottom:18px}
+.cn-hero h2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:5px}
+.cn-hero p{font-size:13px;color:var(--muted);line-height:1.55}
+/* RELAX */
+.rx-hero{background:linear-gradient(135deg,rgba(107,163,190,.1),rgba(107,163,190,.04));border:1px solid rgba(107,163,190,.25);border-radius:13px;padding:20px;text-align:center;margin-bottom:18px}
+.rx-hero h2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:5px}
+.rx-hero p{font-size:13px;color:var(--muted);line-height:1.55}
+/* MAP */
+#mapEl{height:400px;border-radius:13px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ml{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.ml-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* SHARE */
+.sh-hero{text-align:center;margin-bottom:20px}
+.htag{font-family:var(--serif);font-size:clamp(24px,8vw,34px);font-weight:700;color:var(--gold);margin-bottom:5px}
+.sh-s{font-size:13px;color:var(--muted)}
+.shc{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:11px}
+.shc h4{font-size:14px;font-weight:600;margin-bottom:5px}
+.shc p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:9px}
+.cap{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px;font-size:13px;color:var(--cream);line-height:1.55;margin-bottom:9px;font-style:italic}
+/* LIVE FEED */
+.lf-box{background:linear-gradient(135deg,rgba(37,211,102,.08),rgba(37,211,102,.02));border:1px solid rgba(37,211,102,.2);border-radius:13px;padding:18px;margin-bottom:14px;text-align:center}
+.lf-box h3{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:6px}
+.lf-box p{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card2);border:1px solid var(--border);color:var(--cream);padding:11px 20px;border-radius:28px;font-size:13px;font-weight:500;z-index:999;transition:transform .3s;pointer-events:none;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 28px rgba(0,0,0,.5)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.footer{text-align:center;padding:32px 20px;color:var(--muted);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="h-eye">Brandon & Candice · Missoula, Montana</div>
+  <div class="h-title">July Fourth<br>Trip 2026</div>
+  <div class="h-sub">First Time Out West</div>
+  <div class="chips">
+    <span class="chip">📍 Missoula, MT</span>
+    <span class="chip">🗓 Jul 2–6, 2026</span>
+    <span class="chip">🎆 4th of July Weekend</span>
+    <span class="chip g">#JulyFourthTrip2026</span>
+  </div>
+  <div class="bounce">↓</div>
+</div>
+
+<!-- COUNTDOWN + FLIGHT WIDGET -->
+<div id="pre-trip-widgets" style="padding:0 15px 0;max-width:640px;margin:0 auto">
+
+  <!-- Countdown -->
+  <div id="cdWidget" style="background:linear-gradient(135deg,rgba(232,168,56,.10),rgba(107,163,190,.06));border:1px solid rgba(232,168,56,.3);border-radius:15px;padding:18px 20px;margin-bottom:10px;text-align:center">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px">✈️ Departure Countdown</div>
+    <div id="cdDisplay" style="font-family:var(--serif);font-size:clamp(28px,8vw,44px);font-weight:700;line-height:1;letter-spacing:-1px;margin-bottom:8px">—</div>
+    <div id="cdSub" style="font-size:12px;color:var(--muted)">Delta DL402 · RSW → MSP → MSO · Jul 2 @ 6:20 PM</div>
+  </div>
+
+  <!-- Flight Info -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px 18px;margin-bottom:10px">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sky);font-weight:500;margin-bottom:12px">🛫 Your Flight — Delta Main Basic</div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px">
+      <div style="text-align:left">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700;line-height:1">RSW</div>
+        <div style="font-size:11px;color:var(--muted)">Fort Myers</div>
+        <div style="font-size:15px;font-weight:600;color:var(--cream);margin-top:4px">6:20 PM</div>
+        <div style="font-size:11px;color:var(--muted)">Thu Jul 2</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">7h 24m</div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="height:1px;width:28px;background:var(--border)"></div>
+          <div style="font-size:10px;color:var(--muted);white-space:nowrap">via MSP</div>
+          <div style="height:1px;width:28px;background:var(--border)"></div>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">DL402 · DL2610</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700;line-height:1">MSO</div>
+        <div style="font-size:11px;color:var(--muted)">Missoula</div>
+        <div style="font-size:15px;font-weight:600;color:var(--cream);margin-top:4px">11:44 PM</div>
+        <div style="font-size:11px;color:var(--muted)">Thu Jul 2</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <span style="background:rgba(107,163,190,.12);border:1px solid rgba(107,163,190,.25);border-radius:6px;padding:3px 9px;font-size:11px;color:var(--sky)">✅ Carry-on included</span>
+      <span style="background:rgba(91,138,90,.1);border:1px solid rgba(91,138,90,.25);border-radius:6px;padding:3px 9px;font-size:11px;color:var(--pine)">🪪 Bring valid photo ID</span>
+      <span style="background:rgba(232,168,56,.08);border:1px solid rgba(232,168,56,.2);border-radius:6px;padding:3px 9px;font-size:11px;color:var(--gold)">⏰ Arrive RSW by 4:30 PM</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn bc" href="https://www.flightaware.com/live/flight/DAL402" target="_blank">📡 Track DL402 Live</a>
+      <a class="btn bc" href="https://www.flightaware.com/live/flight/DAL2610" target="_blank">📡 Track DL2610 Live</a>
+      <a class="btn bm" href="https://www.delta.com/us/en/need-help/overview" target="_blank">Delta Support</a>
+    </div>
+  </div>
+
+  <!-- Return Flight -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px 18px;margin-bottom:14px">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px">🛬 Return Flight — United</div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px">
+      <div style="text-align:left">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700;line-height:1">MSO</div>
+        <div style="font-size:11px;color:var(--muted)">Missoula</div>
+        <div style="font-size:15px;font-weight:600;color:var(--cream);margin-top:4px">6:05 AM</div>
+        <div style="font-size:11px;color:var(--muted)">Mon Jul 6</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">7h 17m</div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div style="height:1px;width:28px;background:var(--border)"></div>
+          <div style="font-size:10px;color:var(--muted);white-space:nowrap">via DEN</div>
+          <div style="height:1px;width:28px;background:var(--border)"></div>
+        </div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">UA1026 · UA2601</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:var(--serif);font-size:28px;font-weight:700;line-height:1">RSW</div>
+        <div style="font-size:11px;color:var(--muted)">Fort Myers</div>
+        <div style="font-size:15px;font-weight:600;color:var(--cream);margin-top:4px">3:22 PM</div>
+        <div style="font-size:11px;color:var(--muted)">Mon Jul 6</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+      <span style="background:rgba(196,97,74,.1);border:1px solid rgba(196,97,74,.25);border-radius:6px;padding:3px 9px;font-size:11px;color:#E8846A">⏰ Leave Candice's by 4:30 AM</span>
+      <a class="btn bc" href="https://www.flightaware.com/live/flight/UAL1026" target="_blank" style="text-decoration:none">📡 Track UA1026</a>
+      <a class="btn bc" href="https://www.flightaware.com/live/flight/UAL2601" target="_blank" style="text-decoration:none">📡 Track UA2601</a>
+    </div>
+  </div>
+
+</div>
+
+<svg class="mtns" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 50" preserveAspectRatio="none">
+  <path d="M0,50 L0,38 L70,14 L130,32 L190,8 L250,28 L310,4 L370,24 L430,6 L490,26 L550,2 L610,22 L670,12 L730,30 L800,14 L800,50Z" fill="#22221E" opacity="0.45"/>
+  <path d="M0,50 L0,44 L55,26 L110,42 L170,18 L230,38 L290,14 L350,34 L410,16 L470,36 L530,10 L590,30 L650,20 L710,38 L770,24 L800,32 L800,50Z" fill="#22221E" opacity="0.72"/>
+</svg>
+
+<div class="nav" id="nav">
+  <button class="nb on" onclick="tab('days',this)">🗓 Days</button>
+  <button class="nb" onclick="tab('ch',this)">⚡ Challenges</button>
+  <button class="nb" onclick="tab('nat',this)">🏔 Nature</button>
+  <button class="nb" onclick="tab('kava',this)">☕ Coffee & Kava</button>
+  <button class="nb" onclick="tab('weed',this)">🌿 Cannabis</button>
+  <button class="nb" onclick="tab('relax',this)">💆 Relax</button>
+  <button class="nb" onclick="tab('map',this)">🗺 Map</button>
+  <button class="nb" onclick="tab('share',this)">📸 Share</button>
+</div>
+
+<!-- ======= DAYS ======= -->
+<div class="sec on" id="s-days">
+
+  <div class="arr" style="margin-top:4px">
+    <div class="arr-i">✈️</div>
+    <h3>You've Landed, Brother</h3>
+    <p>Thursday, July 2 · 11:44 PM · MSO Airport<br>
+    Delta DL402 RSW → MSP → MSO<br><br>
+    10-minute drive to Candice's at 2200 Great Northern Ave. Tonight is one thing only — the hug. Everything starts tomorrow morning.</p>
+  </div>
+
+  <!-- FRIDAY -->
+  <div style="margin-bottom:26px">
+    <div class="eye">Day 1 · Friday, July 3</div>
+    <div class="dh">Adam Day 🤠<br>4th of July Eve</div>
+    <div class="ds">US-12 West → Idaho → Hot Springs → Back for Steaks</div>
+    <div class="al ag">🌅 You're a sunrise person — US-12 at golden hour is going to stop you in your tracks. Don't skip this morning.</div>
+
+    <div class="loc">
+      <div class="lt">☕ 7:30 AM — Morning Ritual</div>
+      <div class="sr">⭐ 4.6 · 340 reviews</div>
+      <div class="ln">Black Coffee Roasting Co.</div>
+      <div class="lx">Best espresso in Missoula. Local roaster, great pastries. Fuel up here before hitting US-12. Opens 7 AM, closes 1 PM — get there early.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=11604902418976683904" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14065413700">📞 406-541-3700</a>
+      </div>
+    </div>
+
+    <div class="al at">🚗 <strong>The Drive:</strong> US Highway 12 follows the Clark Fork River, then cuts into the Lochsa River canyon in Idaho — the Lewis & Clark Highway. Windows down. No rush. The scenery does all the work.</div>
+
+    <div class="loc">
+      <div class="lt">🌊 Optional Stop on the Way — Lolo Hot Springs</div>
+      <div class="sr">⭐ 4.0 · 1,114 reviews</div>
+      <div class="ln">Lolo Hot Springs Pools Resort</div>
+      <div class="lx">Natural geothermal hot springs DIRECTLY on US-12, about 45 min from Missoula. Warm soak pools, walk-in easy, therapeutic on your body. Park the car, soak for 30-45 minutes, then continue to the Lochsa. This is the move — warm water before a big day. Open 10 AM – 10 PM.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?place_id=ChIJM4Y0e1d-XlMRc9p30jFvte0" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14062732294">📞 406-273-2294</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🤠 Late Morning — Meet Adam</div>
+      <div class="sr">⭐ 4.6 · 700 reviews</div>
+      <div class="ln">Lochsa Lodge</div>
+      <div class="lx">"Pure magic." Rustic wilderness lodge deep in the Idaho backcountry on US-12. You drive 1.5 hrs, Adam drives 1.5 hrs from Kamiah — nobody makes the full haul. Full bar, great food, incredible setting. Call ahead to confirm hours.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=2061046301463804604" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+12089423405">📞 208-942-3405</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🥩 6:00 PM — First Montana Steak</div>
+      <div class="sr">⭐ 4.7 · 1,604 reviews</div>
+      <div class="ln">Lolo Creek Steakhouse</div>
+      <div class="lx">Log cabin. Open-fire steaks. Legendary ribeye and Old Fashioneds. Right on your route home from the Lochsa, 20 min from Candice's. Open until 10 PM Fridays. This is the one.</div>
+      <div class="al aw">📞 Call ahead — fills up on holiday weekends.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=15700231661737552435" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14062732622">📞 406-273-2622</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🍺 Evening — 4th of July Eve</div>
+      <div class="sr">⭐ 4.7 · 392 reviews</div>
+      <div class="ln">Draught Works Brewery</div>
+      <div class="lx">Missoula's favorite brewery. Live music, great craft beers, indoor and outdoor seating. Perfect way to close out a massive Day 1. Open until 11 PM.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=7924098703816177472" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14065411592">📞 406-541-1592</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divr"><span>Saturday, July 4th</span></div>
+
+  <div style="margin-bottom:26px">
+    <div class="eye">Day 2 · Saturday, July 4</div>
+    <div class="dh">Independence Day 🎆<br>with Candice</div>
+    <div class="ds">Missoula goes big on the 4th. You picked the right weekend.</div>
+    <div class="al ag">🌅 Up early? Clark Fork Riverfront at sunrise — 5 min flat walk from Candice's. First Rocky Mountain sunrise you've ever seen.</div>
+
+    <div class="loc">
+      <div class="lt">☕ Morning — Coffee & Kava</div>
+      <div class="sr">⭐ 4.8 · 32 reviews</div>
+      <div class="ln">Kulture Kava Lounge</div>
+      <div class="lx">Coffee shop AND kava bar in one beautiful space on Higgins Ave. Movies projected on the walls, massive couch seating, great espresso, and kava you prep yourself. This is your "Coffee & Claude" morning — sit here, open the app, and plan your 4th. Huge inside, never cramped.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?place_id=ChIJhzkhFirMXVMRdFRUGhAquLo" target="_blank">📍 Maps</a>
+        <a class="btn bkv" href="tel:+14065404027">📞 406-540-4027</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🛍 Late Morning — Local Shopping</div>
+      <div class="sr">⭐ 4.9 · 37 reviews</div>
+      <div class="ln">Missoula Makers Collective</div>
+      <div class="lx">All local Montana artisans. Candles, pottery, jewelry. Something real to bring back — not an airport souvenir. Open until 7 PM Saturday.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=15717811138812967811" target="_blank">📍 Maps</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🌿 Midday — Dispensary Run</div>
+      <div class="sr">⭐ 4.9 · 179 reviews</div>
+      <div class="ln">Bloom Montana Dispensary</div>
+      <div class="lx">Montana rec cannabis, fully legal. Locally sourced, super knowledgeable staff. Open daily 9 AM – 8 PM. ⚠️ Consume before Monday's 6 AM flight.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=11408600402792581488" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14063043066">📞 406-304-3066</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🥩 6:00 PM — 4th of July Dinner</div>
+      <div class="sr">⭐ 4.6 · 240 reviews</div>
+      <div class="ln">Kampfire Steakhouse</div>
+      <div class="lx">"Best food in all of Missoula." Prime rib, filet, giant ribs. Call ahead — regular hours show closed Saturday, so verify they're open July 4th. Lolo Creek Steakhouse (open Sat 4:30–10 PM) is your backup.</div>
+      <div class="al aw">📞 Call to confirm 4th of July hours.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=194266310567888473" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14067264298">📞 406-726-4298</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🎆 After Fireworks — Non-Negotiable</div>
+      <div class="sr">⭐ 4.8 · 1,669 reviews</div>
+      <div class="ln">Big Dipper Ice Cream</div>
+      <div class="lx">Missoula institution. Open until 11 PM. <strong>Order the Huckleberry.</strong> Montana's signature berry. You won't find it in Florida. This is a rite of passage.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=8120192744386252664" target="_blank">📍 Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divr"><span>Sunday, July 5</span></div>
+
+  <div style="margin-bottom:26px">
+    <div class="eye">Day 3 · Sunday, July 5</div>
+    <div class="dh">Last Full Day ☀️<br>Easy & Sweet</div>
+    <div class="ds">Sleep in or sunrise — your call. Early night tonight.</div>
+    <div class="al aw">⏰ <strong>Flight warning:</strong> Monday 6:05 AM departure. Up by 3:30–4 AM. Leave Candice's by 4:30 AM. Airport is 10 minutes away.</div>
+
+    <div class="loc">
+      <div class="lt">☕ Morning — Last Coffee Ritual</div>
+      <div class="sr">⭐ 4.6 · 340 reviews</div>
+      <div class="ln">Black Coffee Roasting Co.</div>
+      <div class="lx">Sunday opens at 8 AM. Slow morning, great pastry, best espresso in Missoula. Take your time — you've earned it.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=11604902418976683904" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14065413700">📞 406-541-3700</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🌿 Mid Morning — Stock Up</div>
+      <div class="sr">⭐ 5.0 · 219 reviews</div>
+      <div class="ln">Cheech & Chong's Dispensoria</div>
+      <div class="lx">Perfect 5.0 rating. Huge selection, great prices, funky neon-and-lava-lamp vibe. Open daily 9 AM – 8 PM. Consume before flying.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=13231799009462438365" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14063171345">📞 406-317-1345</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🛍 Afternoon — Browse</div>
+      <div class="sr">⭐ 4.1 · 3,427 reviews</div>
+      <div class="ln">Southgate Mall + SCHEELS</div>
+      <div class="lx">Montana's main mall. Flat floors, easy walking, great AC. SCHEELS inside is a massive Western sporting goods store unlike anything in Florida — worth the visit just to explore.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=3955415296847572181" target="_blank">📍 Maps</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🥩 5:00 PM — Farewell Dinner with Candice</div>
+      <div class="sr">⭐ 4.6 · 127 reviews</div>
+      <div class="ln">The Stables</div>
+      <div class="lx">"Possibly the best steak I've ever had." Intimate, upscale. The right place for your last night with your sister. Filet, beef bourguignon, lamb. Open Sunday 5–9 PM. Reserve ahead.</div>
+      <div class="al aw">📞 Reserve this table. It matters.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=12556973338864423559" target="_blank">📍 Maps</a>
+        <a class="btn bc" href="tel:+14064930789">📞 406-493-0789</a>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="lt">🍦 7:30 PM — Last Scoop</div>
+      <div class="sr">⭐ 4.8 · 583 reviews</div>
+      <div class="ln">Sweet Peaks Ice Cream</div>
+      <div class="lx">One final huckleberry scoop. Open until 11 PM. Then home early — you're up at 3:30 AM.</div>
+      <div class="btns">
+        <a class="btn bm" href="https://maps.google.com/?cid=7354317109739507169" target="_blank">📍 Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divr"><span>Monday, July 6</span></div>
+  <div class="arr">
+    <div class="arr-i">🛫</div>
+    <h3>Safe Travels, Brother</h3>
+    <p>Up by 3:30–4:00 AM · Leave by 4:30 AM<br>MSO → Denver → Fort Myers · Home by 3:22 PM<br><br>
+    10 minutes to the airport. You made it.<br>Take Montana home in your chest.</p>
+  </div>
+
+</div>
+
+<!-- ======= CHALLENGES ======= -->
+<div class="sec" id="s-ch">
+  <div class="ch-top">
+    <div class="eye" style="text-align:center">Brandon & Candice</div>
+    <div class="ch-t">Challenge Board</div>
+    <div class="ch-s">Tap a challenge when you've crushed it. Earn points. Post proof.</div>
+  </div>
+  <div class="sbox">
+    <div class="sn" id="scoreN">0</div>
+    <div class="sl">Points Earned</div>
+  </div>
+  <div class="bw"><div class="bf" id="barFill" style="width:0%"></div></div>
+  <div class="bm2">
+    <span id="barText">0 of 16 completed</span>
+    <span id="barPct">0%</span>
+  </div>
+  <div style="text-align:right;margin-bottom:14px">
+    <button class="btn bcp" onclick="if(confirm('Reset all challenge progress?')){done=new Set();saveCh();renderCh();}">↺ Reset</button>
+  </div>
+  <div id="chGrid"></div>
+</div>
+
+<!-- ======= NATURE ======= -->
+<div class="sec" id="s-nat">
+  <div class="ni">
+    <h3>Florida Boy Goes West 🌄</h3>
+    <p>Never been out west. This is your Montana bucket list — all easy, all accessible, nothing that'll bother your hip. Short walks or drive-by only. These are the moments you'll carry forever.</p>
+  </div>
+  <div class="eye" style="margin-bottom:12px">Tap each one when you've experienced it</div>
+  <div id="natGrid"></div>
+</div>
+
+<!-- ======= COFFEE & KAVA ======= -->
+<div class="sec" id="s-kava">
+  <div class="kv-hero">
+    <h2>☕ Coffee & Kava 🌿</h2>
+    <p>Your morning ritual, Montana edition. Kulture Kava Lounge is both a coffee shop AND a kava bar — right on Higgins Ave in the heart of downtown Missoula. This is the spot.</p>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🌟 THE Morning Spot</div>
+    <div class="sr">⭐ 4.8 · 32 reviews</div>
+    <div class="ln">Kulture Kava Lounge</div>
+    <div class="lx">420 N Higgins Ave · Downtown Missoula<br><br>
+    "The best new coffee place in town, no doubt about it." Projects movies on the walls all day, massive couch space, tons of outlets, good WiFi. Huge inside — quiet enough to think, lively enough to feel alive. They serve both espresso and kava. The kava you prep yourself — they give you the cups and tools and show you how. A genuinely unique experience. Non-dairy options available.</div>
+    <div class="al ak">🌊 <strong>What is kava?</strong> A natural root-based drink from the Pacific Islands. Calming, slightly numbing on the lips, zero alcohol. People describe it as relaxing without the fog. Great with morning coffee as a chaser. Tell them it's your first time — they'll walk you through it.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?place_id=ChIJhzkhFirMXVMRdFRUGhAquLo" target="_blank">📍 Maps</a>
+      <a class="btn bkv" href="tel:+14065404027">📞 406-540-4027</a>
+    </div>
+  </div>
+
+  <div class="claude-box">
+    <h3>☕ Coffee & Claude</h3>
+    <p>Every morning at the kava lounge: coffee in hand, open Claude on your phone, and start the day with intention. Here are some morning prompts to spark the conversation over your cup:</p>
+
+    <div class="prompt-card" onclick="copyPrompt(0)">
+      <h4>🌅 Morning Intention</h4>
+      <p>"I'm in Missoula, Montana for the first time. It's [Day 1/2/3]. What's one thing I should prioritize today that I might not think to do on my own?"</p>
+    </div>
+    <div class="prompt-card" onclick="copyPrompt(1)">
+      <h4>🥩 Food Intel</h4>
+      <p>"I'm eating at [restaurant] tonight in Missoula. What should I order? Any specific dishes or drinks the place is known for?"</p>
+    </div>
+    <div class="prompt-card" onclick="copyPrompt(2)">
+      <h4>🌿 Kava Knowledge</h4>
+      <p>"Tell me more about kava — its history, how it works, what to expect, and how to drink it properly for the best experience."</p>
+    </div>
+    <div class="prompt-card" onclick="copyPrompt(3)">
+      <h4>🤔 Sister Conversation Starter</h4>
+      <p>"Give me 5 deep, meaningful questions I can ask my sister over dinner tonight — she just moved to Montana from Florida and I want to really connect, not just catch up."</p>
+    </div>
+    <div class="prompt-card" onclick="copyPrompt(4)">
+      <h4>🏔 Montana Lore</h4>
+      <p>"Tell me one fascinating story about the Lewis & Clark expedition through the Lolo Pass area — I'm driving that highway today."</p>
+    </div>
+
+    <div class="al ag" style="margin-top:12px">👆 Tap any prompt above to copy it, then open Claude on your phone and paste it. Best enjoyed with a fresh espresso and a kava chaser.</div>
+
+    <div class="btns" style="margin-top:10px">
+      <a class="btn bm" href="https://claude.ai" target="_blank">Open Claude →</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">☕ Backup Coffee — Also Great</div>
+    <div class="sr">⭐ 4.4 · 558 reviews</div>
+    <div class="ln">Clyde Coffee</div>
+    <div class="lx">Legendary sourdough avocado toast. Great lattes. 741 S Higgins Ave. Opens 6 AM on weekdays, 7 AM weekends. A different vibe — more neighborhood coffee shop energy.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?cid=15489715278250547291" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14065404481">📞 406-540-4481</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= CANNABIS ======= -->
+<div class="sec" id="s-weed">
+  <div class="cn-hero">
+    <h2>🌿 Cannabis</h2>
+    <p>Montana recreational cannabis has been legal since 2021. These are the top-rated dispensaries in Missoula — both within easy reach, both with exceptional reviews.</p>
+  </div>
+
+  <div class="al at">⚠️ <strong>Important:</strong> Consume before your Monday 6:05 AM flight. Do NOT fly with cannabis — TSA is federal. Enjoy it in Montana and leave it in Montana.</div>
+
+  <div class="loc">
+    <div class="lt">🌿 First Choice — Saturday</div>
+    <div class="sr">⭐ 4.9 · 179 reviews</div>
+    <div class="ln">Bloom Montana</div>
+    <div class="lx">1001 N Russell St A · Missoula<br><br>
+    Locally sourced products, knowledgeable staff who really know their inventory. Great deals on pre-rolls, concentrates, and edibles. Staff described as patient, helpful, and genuinely passionate. Best for a first visit — they'll guide you through what's right for your vibe. Open daily 9 AM – 8 PM.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?cid=11408600402792581488" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14063043066">📞 406-304-3066</a>
+      <a class="btn bcp" href="http://bloommt.com" target="_blank">🌐 Website</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🌿 Iconic Experience — Sunday</div>
+    <div class="sr">⭐ 5.0 · 219 reviews</div>
+    <div class="ln">Cheech & Chong's Dispensoria</div>
+    <div class="lx">1536 S Reserve St · Missoula<br><br>
+    Perfect 5.0 rating — rare for anywhere. Green carpet walls, lava lamps, full-on retro psychedelic vibe. "Must see for anyone traveling through." Huge selection, great prices. There's also a downtown location at 109 W Main Street if you're already on Higgins. Open daily 9 AM – 8 PM.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?cid=13231799009462438365" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14063171345">📞 406-317-1345</a>
+    </div>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:12px">
+    <div class="eye">Know Before You Go</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.6;margin-top:6px">
+      <div style="margin-bottom:8px">🪪 <strong>Bring ID</strong> — Must be 21+, valid photo ID required.</div>
+      <div style="margin-bottom:8px">💵 <strong>Cash or card</strong> — Both dispensaries accept cards but cash is always smooth.</div>
+      <div style="margin-bottom:8px">📍 <strong>Consume at home</strong> — Not in cars, not in public spaces. Back at Candice's is the move.</div>
+      <div style="margin-bottom:8px">✈️ <strong>TSA rules</strong> — Federal no-fly. Finish everything before Monday morning.</div>
+      <div>🏷️ <strong>Ask about flower</strong> — Montana has some incredible locally grown strains. Ask the budtender what's local this week.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= RELAX ======= -->
+<div class="sec" id="s-relax">
+  <div class="rx-hero">
+    <h2>💆 Relax & Recharge</h2>
+    <p>Body-first options in and around Missoula — all easy, no long walks, all designed to reset you. Great for your hip and your head.</p>
+  </div>
+
+  <div class="al at">🔥 <strong>Hot tip:</strong> Lolo Hot Springs is on your route to Adam's meetup Friday. You could soak there on the way there OR on the way back — it's literally on US-12. No extra driving required.</div>
+
+  <div class="loc">
+    <div class="lt">🌊 On Your Route Friday — Hot Springs</div>
+    <div class="sr">⭐ 4.0 · 1,114 reviews</div>
+    <div class="ln">Lolo Hot Springs Pools Resort</div>
+    <div class="lx">Natural geothermal hot springs 45 min from Missoula on US-12 — the same highway you're taking to meet Adam. Walk from the car to the pool in under 2 minutes. Warm mineral water, therapeutic, totally flat access. Open 10 AM – 10 PM daily. Best stop of the trip for your body.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?place_id=ChIJM4Y0e1d-XlMRc9p30jFvte0" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14062732294">📞 406-273-2294</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🛁 Float Tank + Sauna + Massage</div>
+    <div class="sr">⭐ 4.9 · 168 reviews</div>
+    <div class="ln">Float Missoula</div>
+    <div class="lx">521 S Higgins Ave — right in downtown Missoula.<br><br>
+    Float tanks: you float effortlessly on super-saturated salt water (higher than the Dead Sea). Zero gravity on your body. Zero pressure on your hip. Completely silent and dark. People with chronic pain and hip issues describe it as the most relief they've felt in years. Also has sauna, cold plunge, and massage by Brian — reviewers call him "the best in Missoula." <strong>Book ahead.</strong> Open Mon–Fri + Sunday 10 AM – 7 PM.</div>
+    <div class="al at">💧 <strong>Float tanks + hip issues:</strong> The buoyancy eliminates all joint compression. Total decompression. If your hip has been bothering you — try this. You'll thank yourself.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?place_id=ChIJKd53p9PNXVMRU-fBt6ALPMs" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14064930502">📞 406-493-0502</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">💆 Full Spa Experience</div>
+    <div class="sr">⭐ 5.0 · 402 reviews</div>
+    <div class="ln">Soma — Massage & Wellness</div>
+    <div class="lx">1701 South Ave W · Missoula<br><br>
+    Perfect 5.0 stars with 402 reviews. "From the moment I walked in, the outside world melted away." Full spa — infrared sauna, deep tissue massage, facials, beautiful lush interior. Open daily 9 AM – 9:30 PM. Nick and Elizabeth are the standout therapists. Ask for deep tissue + relaxation combo. Book ahead.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?place_id=ChIJhY-bl4EpXFMRuqJsmuhQq84" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14068308912">📞 406-830-8912</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🧖 Quick Massage — Walk-Ins Welcome</div>
+    <div class="sr">⭐ 4.8 · 41 reviews</div>
+    <div class="ln">Asian BZ Spa</div>
+    <div class="lx">2412 River Rd · Missoula<br><br>
+    Open every day including weekends, 9:30 AM – 9:30 PM. Walk-ins usually accommodated. Ask for Anna — "fabulous, got me right in, worked out all the knots." Good option if you want something same-day without booking ahead.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?place_id=ChIJ2UlR3Y_PXVMRD4SbUUgxQ7Q" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14063605720">📞 406-360-5720</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🌋 Elevated Spa — Red Light + Sauna</div>
+    <div class="sr">⭐ 5.0 · 54 reviews</div>
+    <div class="ln">PEAK Wellness Spa</div>
+    <div class="lx">5000 Blue Mountain Rd · Missoula<br><br>
+    Perfect 5.0 rating. Red light therapy, infrared sauna, PEMF therapy, cold plunge, compression therapy, deep tissue massage. "The cold plunge adjustment made a huge difference." More clinical/wellness-focused than a typical spa. Great for actual body recovery. Open Mon–Thu + Sunday.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?place_id=ChIJneCOdArTXVMRhBhQWQVefd8" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14062212512">📞 406-221-2512</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= MAP ======= -->
+<div class="sec" id="s-map">
+  <div class="eye" style="margin-bottom:6px">Interactive Map</div>
+  <div class="dh" style="font-size:26px;margin-bottom:10px">All Your Pins 📍</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Tap any pin for details and a direct Maps link. Pinch to zoom. Color-coded by category.</p>
+
+  <div class="map-legend">
+    <div class="ml"><div class="ml-dot" style="background:#E8A838"></div> Food & Drink</div>
+    <div class="ml"><div class="ml-dot" style="background:#6BA3BE"></div> Coffee & Kava</div>
+    <div class="ml"><div class="ml-dot" style="background:#5B8A5A"></div> Cannabis</div>
+    <div class="ml"><div class="ml-dot" style="background:#9B6FBD"></div> Relax</div>
+    <div class="ml"><div class="ml-dot" style="background:#C4614A"></div> 🎯 Meetup</div>
+    <div class="ml"><div class="ml-dot" style="background:#F0EDE4"></div> Dessert</div>
+  </div>
+
+  <div id="mapEl"></div>
+
+  <div class="al ag" style="margin-top:10px">📍 Lochsa Lodge (Adam's meetup) is further west in Idaho — zoom out to see the full route on US-12.</div>
+</div>
+
+<!-- ======= SHARE ======= -->
+<div class="sec" id="s-share">
+
+  <div class="sh-hero">
+    <div class="eye" style="text-align:center;margin-bottom:6px">Official Trip Hashtag</div>
+    <div class="htag">#JulyFourthTrip2026</div>
+    <div class="sh-s">Tag every post. Let people follow the whole trip live.</div>
+  </div>
+
+  <!-- LIVE COMMUNITY -->
+  <div class="lf-box">
+    <h3>📲 Join the Trip Live</h3>
+    <p>Anyone you share this guide with can join a group chat so they feel like they're actually with you and Candice in Montana. Start a WhatsApp group, share the link, and people can pop in and react to your posts, ask questions, and cheer you on in real time.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn bwa" id="waBtn" href="https://wa.me/?text=Hey!+Follow+along+on+my+July+4th+Montana+trip+live+%F0%9F%8F%94+%23JulyFourthTrip2026" target="_blank">📲 Start WhatsApp Group</a>
+    </div>
+  </div>
+
+  <div class="shc">
+    <h4>🔗 Share This Travel Guide</h4>
+    <p>Send the whole guide to Candice or drop it in your story. Anyone with the link gets the full interactive experience — all 8 tabs, the challenge board, the map, everything.</p>
+    <div id="urlDisplay" style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 13px;font-size:12px;color:var(--gold);word-break:break-all;margin-bottom:10px;font-family:monospace;line-height:1.5"></div>
+    <div class="btns">
+      <button class="btn bcp" onclick="copyLink()">🔗 Copy Link</button>
+      <button class="btn bfb" onclick="shareFB()">Facebook</button>
+      <button class="btn big" onclick="shareIG_link()">Instagram</button>
+    </div>
+  </div>
+
+  <div class="shc">
+    <h4>✈️ Arrival Post</h4>
+    <div class="cap" id="c1">"Just landed in Missoula, Montana for the very first time. Never been out west. Here to spend real time with my sister and figure out what all the fuss is about. I have a feeling this one's going to change me. 🏔 #JulyFourthTrip2026 #Missoula #Montana #FamilyFirst"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c1')">📋 Copy</button><button class="btn big" onclick="shareText('c1')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>☕ Coffee & Kava Morning</h4>
+    <div class="cap" id="c2">"Good morning from Kulture Kava Lounge in Missoula. Coffee in one hand, kava in the other, movie projected on the wall, and Claude open on my phone. This is what mornings out west look like. 🌄☕ #JulyFourthTrip2026 #KulturaKava #MorningRitual #Missoula"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c2')">📋 Copy</button><button class="btn big" onclick="shareText('c2')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🤠 Adam Meetup on US-12</h4>
+    <div class="cap" id="c3">"Florida boy + Idaho cousin meet in the middle of the Idaho wilderness at a lodge on the Lewis & Clark Highway. Only in America. 🌲 #JulyFourthTrip2026 #LochsaLodge #FamilyVibes #Idaho"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c3')">📋 Copy</button><button class="btn big" onclick="shareText('c3')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🥩 First Montana Steak</h4>
+    <div class="cap" id="c4">"Lolo Creek Steakhouse. Log cabin. Open fire. Montana ribeye. Old Fashioned in hand. If this is what the West is about — I'm never leaving. 🔥 #JulyFourthTrip2026 #LoloCreekSteakhouse #MontanaSteak"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c4')">📋 Copy</button><button class="btn big" onclick="shareText('c4')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🎆 4th of July</h4>
+    <div class="cap" id="c5">"Celebrating the 4th in Missoula, Montana with my sister Candice. Some trips are about the place. This one is about the person. Grateful doesn't cover it. 🎆 #JulyFourthTrip2026 #4thOfJuly #Missoula #SisterLove"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c5')">📋 Copy</button><button class="btn big" onclick="shareText('c5')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🍦 Huckleberry Ice Cream</h4>
+    <div class="cap" id="c6">"Huckleberry ice cream at Big Dipper in Missoula. Montana's signature flavor. I will genuinely never be the same person I was before this scoop. 🍦 #JulyFourthTrip2026 #BigDipper #Huckleberry #Missoula"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c6')">📋 Copy</button><button class="btn big" onclick="shareText('c6')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🌅 Sunrise Post</h4>
+    <div class="cap" id="c7">"Woke up before the sun in Missoula, Montana. Sunrises hit completely different when you're surrounded by mountain ranges on every side. Florida boy is changed. 🌄 #JulyFourthTrip2026 #MontanaSunrise #BigSky"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c7')">📋 Copy</button><button class="btn big" onclick="shareText('c7')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🌿 Cannabis Culture</h4>
+    <div class="cap" id="c8">"Montana recreational cannabis is fully legal and the dispensaries out here are something else entirely. Florida hasn't gotten there yet but wow. 🌿 #JulyFourthTrip2026 #Missoula #MontanaCannabis #BloomMontana"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c8')">📋 Copy</button><button class="btn big" onclick="shareText('c8')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>💆 Relax & Recharge</h4>
+    <div class="cap" id="c9">"Soaked in natural geothermal hot springs in Montana today. Right off the highway, no crowds, just warm mineral water and mountains in every direction. My body needed this. 🌊 #JulyFourthTrip2026 #LoloHotSprings #Montana #BodyReset"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c9')">📋 Copy</button><button class="btn big" onclick="shareText('c9')">Share</button></div>
+  </div>
+
+  <div class="shc">
+    <h4>🙏 Farewell Night</h4>
+    <div class="cap" id="c10">"Last night in Montana. Dinner at The Stables in Missoula with Candice. Some trips are about the places. This one was entirely about the person sitting across from me. You picked a beautiful city to call home, sis. I'll be back. 🏔❤️ #JulyFourthTrip2026 #TheStables #Missoula #Sisters"</div>
+    <div class="btns"><button class="btn bcp" onclick="copyC('c10')">📋 Copy</button><button class="btn big" onclick="shareText('c10')">Share</button></div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div class="footer">
+  Built for Brandon & Candice<br>
+  Missoula, Montana · July 2–6, 2026<br>
+  #JulyFourthTrip2026
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ---- COUNTDOWN ----
+(function(){
+  // Delta DL402 departs RSW July 2 at 6:20 PM Eastern (EDT = UTC-4)
+  const DEPART = new Date('2026-07-02T18:20:00-04:00');
+  // Arrive MSO July 2 at 11:44 PM Mountain (MDT = UTC-6)
+  const ARRIVE = new Date('2026-07-02T23:44:00-06:00');
+
+  function fmt(ms){
+    if(ms<=0) return null;
+    const s=Math.floor(ms/1000),m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);
+    const hh=h%24,mm=m%60,ss=s%60;
+    if(d>0) return `<span>${d}</span>d <span>${String(hh).padStart(2,'0')}</span>h <span>${String(mm).padStart(2,'0')}</span>m <span>${String(ss).padStart(2,'0')}</span>s`;
+    return `<span>${String(hh).padStart(2,'0')}</span>h <span>${String(mm).padStart(2,'0')}</span>m <span>${String(ss).padStart(2,'0')}</span>s`;
+  }
+
+  function tick(){
+    const el=document.getElementById('cdDisplay');
+    const sub=document.getElementById('cdSub');
+    const w=document.getElementById('cdWidget');
+    if(!el) return;
+    const now=Date.now();
+    const toDepart=DEPART-now;
+    const toArrive=ARRIVE-now;
+
+    if(toDepart>0){
+      el.innerHTML=fmt(toDepart);
+      sub.textContent='Delta DL402 · RSW → MSP → MSO · Jul 2 @ 6:20 PM EDT';
+    } else if(toArrive>0){
+      el.innerHTML=fmt(toArrive);
+      sub.textContent='✈️ You\'re in the air! Landing MSO Jul 2 @ 11:44 PM MDT';
+      w.style.borderColor='rgba(107,163,190,.5)';
+      w.style.background='linear-gradient(135deg,rgba(107,163,190,.12),rgba(232,168,56,.06))';
+    } else {
+      el.innerHTML='🏔 You made it to Montana!';
+      sub.textContent='Welcome to the Big Sky State, Brandon.';
+      w.style.borderColor='rgba(91,138,90,.4)';
+      w.style.background='linear-gradient(135deg,rgba(91,138,90,.12),rgba(91,138,90,.04))';
+      return; // Stop ticking
+    }
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+
+// ---- TABS ----
+function tab(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:document.getElementById('nav').offsetTop-8,behavior:'smooth'});
+  if(id==='map') setTimeout(initMap,100);
+}
+
+// ---- TOAST ----
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ---- CHALLENGES ----
+const challenges=[
+  {e:'🌅',n:'Catch the Sunrise',d:"Up before the sun any morning — Clark Fork Riverfront is 5 min flat walk from Candice's",p:15},
+  {e:'🤠',n:'The Adam Reunion',d:'Photo with your cousin at Lochsa Lodge on the Lewis & Clark Highway',p:10},
+  {e:'🚗',n:'Drive US-12',d:'Windows down the entire Lewis & Clark Highway to the lodge',p:10},
+  {e:'🌊',n:'Soak at Lolo Hot Springs',d:'Stop at the geothermal pools on US-12 — park, walk 2 minutes, soak',p:15},
+  {e:'🥩',n:'First Montana Steak',d:'Ribeye at Lolo Creek Steakhouse. Document it. This is the moment.',p:15},
+  {e:'☕',n:'Coffee & Kava Morning',d:'Have both at Kulture Kava Lounge — espresso + kava prep session',p:10},
+  {e:'🌿',n:'Kava First Timer',d:"Try kava for the first time at Kulture Kava Lounge. Let the staff walk you through it.",p:15},
+  {e:'🍺',n:'Craft Beer Tasting',d:'Try 2+ different craft beers at any Missoula brewery',p:10},
+  {e:'🍦',n:'Huckleberry Ice Cream',d:'Montana\'s iconic flavor at Big Dipper — photo proof required',p:10},
+  {e:'🍦',n:'Ice Cream Face-Off',d:'Try both Big Dipper AND Sweet Peaks — declare a winner publicly',p:15},
+  {e:'🛍',n:'Local Montana Haul',d:'Buy something from Missoula Makers Collective made by a local artisan',p:10},
+  {e:'🎆',n:'4th of July Fireworks',d:'Watch the Missoula fireworks with Candice — video or photo posted',p:15},
+  {e:'🤝',n:'Sister Moment',d:'Photo with Candice at dinner — just the two of you',p:15},
+  {e:'🌄',n:'Western First',d:'Do or see something that literally could not ha
