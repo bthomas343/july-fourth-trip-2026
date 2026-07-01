@@ -887,4 +887,151 @@ const challenges=[
   {e:'🛍',n:'Local Montana Haul',d:'Buy something from Missoula Makers Collective made by a local artisan',p:10},
   {e:'🎆',n:'4th of July Fireworks',d:'Watch the Missoula fireworks with Candice — video or photo posted',p:15},
   {e:'🤝',n:'Sister Moment',d:'Photo with Candice at dinner — just the two of you',p:15},
-  {e:'🌄',n:'Western First',d:'Do or see something that literally could not ha
+  {e:'🌄',n:'Western First',d:'Do or see something that literally could not happen in Florida — something you'll tell people about back home',p:20}
+];
+
+// ---- NATURE CHECKLIST ----
+const natureChallenges=[
+  {e:'🏔',n:'See the Rattlesnake Wilderness',d:'Drive to the Rattlesnake Wilderness trailhead. Just seeing it from the car counts.'},
+  {e:'🦅',n:'Spot a Bald Eagle',d:'Clark Fork River or Hellgate Canyon. Keep your eyes on the trees near the water.'},
+  {e:'🌊',n:'Touch the Clark Fork River',d:'Walk down to the riverbank and put your hand in. Feel how cold real mountain water is.'},
+  {e:'🌲',n:'Stand in Old Growth Forest',d:'Drive into Lolo National Forest. Pull over, get out, look up. No Florida pine forest compares.'},
+  {e:'🌅',n:'Big Sky Sunset',d:'Find a high spot — try the \"M\" trail overlook or Waterworks Hill — and watch the sky turn.'},
+  {e:'⛰',n:'Actually See the Mountains',d:'Drive up Mt. Sentinel or just look around. Mountains visible from every direction. Soak it in.'},
+  {e:'🦌',n:'Spot Wildlife',d:'Deer are common in residential Missoula at dawn. Elk possible on US-12. Eyes open.'},
+  {e:'🌸',n:'Wildflower Meadow',d:'Late June wildflowers are everywhere on the roadsides heading toward Lolo. Pull over for a photo.'}
+];
+
+// ---- CHALLENGE FUNCTIONS ----
+let done=new Set();
+function saveCh(){try{localStorage.setItem('july4_ch',JSON.stringify([...done]));}catch(e){}}
+function loadCh(){try{const d=JSON.parse(localStorage.getItem('july4_ch')||'[]');done=new Set(d);}catch(e){}}
+
+function renderCh(){
+  const grid=document.getElementById('chGrid');
+  if(!grid) return;
+  const total=challenges.reduce((a,c)=>a+c.p,0);
+  const earned=challenges.filter((_,i)=>done.has(i)).reduce((a,c)=>a+c.p,0);
+  const count=[...done].length;
+  const el=document.getElementById('scoreN');
+  if(el) el.textContent=earned;
+  const bf=document.getElementById('barFill');
+  if(bf) bf.style.width=(total>0?(earned/total*100):0)+'%';
+  const bt=document.getElementById('barText');
+  if(bt) bt.textContent=count+' of '+challenges.length+' completed';
+  const bp=document.getElementById('barPct');
+  if(bp) bp.textContent=(total>0?Math.round(earned/total*100):0)+'%';
+  grid.innerHTML=challenges.map((c,i)=>{
+    const on=done.has(i);
+    return `<div class="loc" style="cursor:pointer;opacity:${on?.6:1}" onclick="toggleCh(${i})">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div style="font-size:28px;flex-shrink:0">${c.e}</div>
+        <div style="flex:1">
+          <div class="lt" style="${on?'text-decoration:line-through;opacity:.5':''}">+${c.p} pts</div>
+          <div class="ln" style="${on?'text-decoration:line-through;opacity:.6':''}">${c.n}</div>
+          <div class="lx">${c.d}</div>
+        </div>
+        <div style="font-size:22px;flex-shrink:0">${on?'✅':'⬜'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCh(i){
+  if(done.has(i)) done.delete(i); else done.add(i);
+  saveCh(); renderCh();
+  if(done.has(i)) toast('Challenge unlocked! +'+challenges[i].p+' pts 🎉');
+}
+
+// ---- NATURE FUNCTIONS ----
+let doneN=new Set();
+function saveNat(){try{localStorage.setItem('july4_nat',JSON.stringify([...doneN]));}catch(e){}}
+function loadNat(){try{const d=JSON.parse(localStorage.getItem('july4_nat')||'[]');doneN=new Set(d);}catch(e){}}
+
+function renderNat(){
+  const grid=document.getElementById('natGrid');
+  if(!grid) return;
+  grid.innerHTML=natureChallenges.map((c,i)=>{
+    const on=doneN.has(i);
+    return `<div class="loc" style="cursor:pointer;opacity:${on?.6:1}" onclick="toggleNat(${i})">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div style="font-size:28px;flex-shrink:0">${c.e}</div>
+        <div style="flex:1">
+          <div class="ln" style="${on?'text-decoration:line-through;opacity:.6':''}">${c.n}</div>
+          <div class="lx">${c.d}</div>
+        </div>
+        <div style="font-size:22px;flex-shrink:0">${on?'✅':'⬜'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleNat(i){
+  if(doneN.has(i)) doneN.delete(i); else doneN.add(i);
+  saveNat(); renderNat();
+  if(doneN.has(i)) toast('Experienced! ✅ '+ natureChallenges[i].n);
+}
+
+// ---- MAP ----
+let mapInit=false;
+function initMap(){
+  if(mapInit) return; mapInit=true;
+  const mapEl=document.getElementById('mapEl');
+  if(!mapEl) return;
+  mapEl.style.height='420px';
+  const map=L.map('mapEl').setView([46.872,-114.016],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'© OpenStreetMap',maxZoom:19
+  }).addTo(map);
+  const pins=[
+    {lat:46.8721,lng:-114.0163,c:'#E8A838',t:'🥩 Lolo Creek Steakhouse','url':'https://www.google.com/maps?place_id=ChIJf3e5BDB-XlMR0fRgTJaI3v8'},
+    {lat:46.8697,lng:-114.0119,c:'#E8A838',t:'🍻 Plonk Wine Bar','url':'https://www.google.com/maps?place_id=ChIJ6U4MrB9-XlMRv3bJLSvxaBk'},
+    {lat:46.8701,lng:-114.0178,c:'#E8A838',t:'🍖 The Stables','url':'https://www.google.com/maps?place_id=ChIJhY4yYi5-XlMRGFWS9X5nO4c'},
+    {lat:46.8713,lng:-114.0221,c:'#E8A838',t:'🍺 Draught Works Brewery','url':'https://www.google.com/maps?place_id=ChIJAUTpwRp-XlMRIvf07nWqJh0'},
+    {lat:46.8677,lng:-114.0061,c:'#6BA3BE',t:'☕ Kulture Kava Lounge','url':'https://www.google.com/maps?place_id=ChIJhzkhFirMXVMRdFRUGhAquLo'},
+    {lat:46.8643,lng:-114.0143,c:'#5B8A5A',t:'🌿 Bloom Montana','url':'https://www.google.com/maps?place_id=ChIJSynkdtJ-XlMRCgqmAY2nwEo'},
+    {lat:46.8635,lng:-114.0218,c:'#9B6FBD',t:'🌊 Lolo Hot Springs','url':'https://www.google.com/maps?place_id=ChIJM4Y0e1d-XlMRc9p30jFvte0'},
+    {lat:46.8663,lng:-114.0166,c:'#F0EDE4',t:'🍦 Big Dipper Ice Cream','url':'https://www.google.com/maps?place_id=ChIJC7mJvip-XlMREE1bqj-Tazc'},
+    {lat:46.8715,lng:-114.0054,c:'#C4614A',t:'🎯 Candice\'s Place','url':'https://www.google.com/maps?q=2200+Great+Northern+Ave+Missoula+MT'},
+  ];
+  pins.forEach(p=>{
+    const icon=L.divIcon({html:`<div style="background:${p.c};width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>`,iconSize:[14,14],className:''});
+    L.marker([p.lat,p.lng],{icon}).addTo(map)
+      .bindPopup(`<b>${p.t}</b><br><a href="${p.url}" target="_blank" style="color:#E8A838;font-size:12px">Open in Maps →</a>`);
+  });
+}
+
+// ---- SHARE ----
+const LIVE_URL='https://bthomas343.github.io/july-fourth-trip-2026/';
+function copyLink(){
+  navigator.clipboard.writeText(LIVE_URL).then(()=>toast('Link copied! 🔗')).catch(()=>{
+    const el=document.getElementById('urlDisplay');
+    el&&el.select&&el.select();
+    toast('Copy the URL above 📋');
+  });
+}
+function shareFB(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(LIVE_URL),'_blank');}
+function shareIG_link(){copyLink();toast('Link copied — paste in your Instagram bio or story!');}
+function shareText(id){
+  const txt=document.getElementById(id)?.textContent||'';
+  if(navigator.share){navigator.share({text:txt,url:LIVE_URL});}
+  else{navigator.clipboard.writeText(txt+'\n\n'+LIVE_URL).then(()=>toast('Caption copied! ✍️'));}
+}
+function copyC(id){
+  const txt=document.getElementById(id)?.textContent||'';
+  navigator.clipboard.writeText(txt).then(()=>toast('Caption copied! ✍️'))
+    .catch(()=>toast('Select and copy the text manually'));
+}
+
+// ---- INIT ----
+(function(){
+  const ud=document.getElementById('urlDisplay');
+  if(ud) ud.textContent=LIVE_URL;
+  const wa=document.getElementById('waBtn');
+  if(wa) wa.href='https://wa.me/?text=Hey!+Follow+along+on+my+July+4th+Montana+trip+live+%F0%9F%8F%94+%23JulyFourthTrip2026+'+encodeURIComponent(LIVE_URL);
+  loadCh(); renderCh();
+  loadNat(); renderNat();
+})();
+</script>
+</body>
+</html>
