@@ -68,6 +68,13 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
 .arr-i{font-size:38px;margin-bottom:9px}
 .arr h3{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:7px}
 .arr p{font-size:13px;color:var(--muted);line-height:1.6}
+/* THUMBNAILS */
+.loc-thumb{width:100%;height:155px;object-fit:cover;border-radius:9px;margin:6px 0 10px;display:block;background:var(--card2)}
+/* MUSIC */
+.mu-hero{background:linear-gradient(135deg,rgba(232,168,56,.12),rgba(91,138,90,.06));border:1px solid rgba(232,168,56,.25);border-radius:13px;padding:20px;text-align:center;margin-bottom:18px}
+.mu-hero h2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:5px}
+.mu-hero p{font-size:13px;color:var(--muted);line-height:1.55}
+
 /* CHALLENGES */
 .ch-top{text-align:center;margin-bottom:18px}
 .ch-t{font-family:var(--serif);font-size:32px;font-weight:700;margin-bottom:5px}
@@ -258,6 +265,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
   <button class="nb" onclick="tab('kava',this)">☕ Coffee & Kava</button>
   <button class="nb" onclick="tab('weed',this)">🌿 Cannabis</button>
   <button class="nb" onclick="tab('relax',this)">💆 Relax</button>
+  <button class="nb" onclick="tab('music',this)">🎵 Live Music</button>
   <button class="nb" onclick="tab('map',this)">🗺 Map</button>
   <button class="nb" onclick="tab('share',this)">📸 Share</button>
 </div>
@@ -284,6 +292,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">☕ 7:30 AM — Morning Ritual</div>
       <div class="sr">⭐ 4.6 · 340 reviews</div>
       <div class="ln">Black Coffee Roasting Co.</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEAIXz_y4BxcHx7oo2byvWOZodgBgIqQxluCzpyJZwSZsFpY6Xth888akL_QFhOpk4XcJ0JzVlHg2aSpuh6T-UjavHx7oK-GqBP7CakCfnMQAmyJCBt3OJ9nQT188BQgSdyFtlcGw=w800-h450-k-no" alt="Black Coffee Roasting Co." loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Best espresso in Missoula. Local roaster, great pastries. Fuel up here before hitting US-12. Opens 7 AM, closes 1 PM — get there early.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=11604902418976683904" target="_blank">📍 Maps</a>
@@ -297,6 +306,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🌊 Optional Stop on the Way — Lolo Hot Springs</div>
       <div class="sr">⭐ 4.0 · 1,114 reviews</div>
       <div class="ln">Lolo Hot Springs Pools Resort</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH4dxgJuF-BO4WHLCkpSzDDi_onZGu5qv0msJ0xVUpKdSEzYllWNEvPt948ijvQicNOlRmOIVv1-XB8oNZP64HJtu9m-YBu8a6dEFD4znUbJ4FzYlu980kygvxVhCvHM2exguwa=w800-h450-k-no" alt="Lolo Hot Springs Pools Resort" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Natural geothermal hot springs DIRECTLY on US-12, about 45 min from Missoula. Warm soak pools, walk-in easy, therapeutic on your body. Park the car, soak for 30-45 minutes, then continue to the Lochsa. This is the move — warm water before a big day. Open 10 AM – 10 PM.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?place_id=ChIJM4Y0e1d-XlMRc9p30jFvte0" target="_blank">📍 Maps</a>
@@ -308,6 +318,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🤠 Late Morning — Meet Adam</div>
       <div class="sr">⭐ 4.6 · 700 reviews</div>
       <div class="ln">Lochsa Lodge</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH73ELIGtYczJy3IbbhNJ3J1XRjfXq1lf5GP5ES-WEeB76ie5qaowRzPqVt313VmQJAucjKxQcgLHIMme1tef5DHKExMfrpX2819CxgqTGk4T2efjgxZ_NqNVhcD-W_JXK0VM8=w800-h450-k-no" alt="Lochsa Lodge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">"Pure magic." Rustic wilderness lodge deep in the Idaho backcountry on US-12. You drive 1.5 hrs, Adam drives 1.5 hrs from Kamiah — nobody makes the full haul. Full bar, great food, incredible setting. Call ahead to confirm hours.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=2061046301463804604" target="_blank">📍 Maps</a>
@@ -319,6 +330,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🥩 6:00 PM — First Montana Steak</div>
       <div class="sr">⭐ 4.7 · 1,604 reviews</div>
       <div class="ln">Lolo Creek Steakhouse</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEJt5lSo4nuvCTulsDUSFDK4GQmgagV41_UPAXgzdrw6Tnh40CH_YanT4UcyLYnmyu4DBMehFSeDRfiSbWFy0CcWd_7-pZh27ZpcAIyJ52N4E8QAvYTQd9DYi6QKqTdf7gBLCuw3g=w800-h450-k-no" alt="Lolo Creek Steakhouse" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Log cabin. Open-fire steaks. Legendary ribeye and Old Fashioneds. Right on your route home from the Lochsa, 20 min from Candice's. Open until 10 PM Fridays. This is the one.</div>
       <div class="al aw">📞 Call ahead — fills up on holiday weekends.</div>
       <div class="btns">
@@ -331,6 +343,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🍺 Evening — 4th of July Eve</div>
       <div class="sr">⭐ 4.7 · 392 reviews</div>
       <div class="ln">Draught Works Brewery</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7TwTeg21iziWHITTtCLKMdPbR4dzQvyC-upuRrUuk2SS_4LUk2a9uKiPiMxfU47t3KfB3WqdKtbbQp2RkeVg_eHkMgXmpvXTp_I7CsuF4aoyIt79-ZI2lPjYhd5kLhENbsyf6=w800-h450-k-no" alt="Draught Works Brewery" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Missoula's favorite brewery. Live music, great craft beers, indoor and outdoor seating. Perfect way to close out a massive Day 1. Open until 11 PM.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=7924098703816177472" target="_blank">📍 Maps</a>
@@ -351,6 +364,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">☕ Morning — Coffee & Kava</div>
       <div class="sr">⭐ 4.8 · 32 reviews</div>
       <div class="ln">Kulture Kava Lounge</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEU-W1Qapud4q1he8uiF4hXZyk81QGhw7FrHp1Boo75ynbB13fAfPKbsiRsKccBXcFHyk4vhrqqW7ZNTes0v4N0crNVES_yMax86MbK4QnDTEEp6QbhX2PXYoXuaviXHwr0akwi=w800-h450-k-no" alt="Kulture Kava Lounge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Coffee shop AND kava bar in one beautiful space on Higgins Ave. Movies projected on the walls, massive couch seating, great espresso, and kava you prep yourself. This is your "Coffee & Claude" morning — sit here, open the app, and plan your 4th. Huge inside, never cramped.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?place_id=ChIJhzkhFirMXVMRdFRUGhAquLo" target="_blank">📍 Maps</a>
@@ -362,6 +376,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🛍 Late Morning — Local Shopping</div>
       <div class="sr">⭐ 4.9 · 37 reviews</div>
       <div class="ln">Missoula Makers Collective</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG07tWhp67CZILVfnzi_2dOMX8uGvzhBtULiDYn13LVEQY7EvJc_2pzB9CP3TwtDKTJBejkmN4s6iAClO1HieVmJ6XM2oYqT5EyLRsIAsXwZfCxnzWH_ExhpcXKOga08ZSME7xl=w800-h450-k-no" alt="Missoula Makers Collective" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">All local Montana artisans. Candles, pottery, jewelry. Something real to bring back — not an airport souvenir. Open until 7 PM Saturday.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=15717811138812967811" target="_blank">📍 Maps</a>
@@ -372,6 +387,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🌿 Midday — Dispensary Run</div>
       <div class="sr">⭐ 4.9 · 179 reviews</div>
       <div class="ln">Bloom Montana Dispensary</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE2IpzRyaFsXkQI1pNDXv1TkOkiw3wUdmJ0Iyp2zCu4WdHbsPeEpoFFdpMZ7kwfjOlsMeej61_NmyGq3Nxob0gEn-wcuF6k7o6mKEcUwknpVt4Xlfpn6BfIN2BTUiofOCsdRrPc=w800-h450-k-no" alt="Bloom Montana Dispensary" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Montana rec cannabis, fully legal. Locally sourced, super knowledgeable staff. Open daily 9 AM – 8 PM. ⚠️ Consume before Monday's 6 AM flight.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=11408600402792581488" target="_blank">📍 Maps</a>
@@ -383,6 +399,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🥩 6:00 PM — 4th of July Dinner</div>
       <div class="sr">⭐ 4.6 · 240 reviews</div>
       <div class="ln">Kampfire Steakhouse</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG3HWxVMwl4ScdNMMCB_XUbvTVeL8ie-Y2rG_f8AToDLMIvopOSkicytDQBwzjoAnVuElzlyAkvFAAbekNMkuxqm0efttw1hDp3cjbjKblziOlhxKYu8hnAmKcNJIHosvmV1VLo9x0SgRtH=w800-h450-k-no" alt="Kampfire Steakhouse" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">"Best food in all of Missoula." Prime rib, filet, giant ribs. Call ahead — regular hours show closed Saturday, so verify they're open July 4th. Lolo Creek Steakhouse (open Sat 4:30–10 PM) is your backup.</div>
       <div class="al aw">📞 Call to confirm 4th of July hours.</div>
       <div class="btns">
@@ -395,6 +412,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🎆 After Fireworks — Non-Negotiable</div>
       <div class="sr">⭐ 4.8 · 1,669 reviews</div>
       <div class="ln">Big Dipper Ice Cream</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGSI08o57E3iHOD5isn3L2QcMLLd9qDa0KpPpIbMSad6EmK4wH4i2yyTeLpT9ge-C-xn0luE9eMDh_fbBbsy-ijrS9Wh9yCUNr93t6E-afyKoGbwTPAIiIghsCdTUBZq2F2a5ikX3zIQhta=w800-h450-k-no" alt="Big Dipper Ice Cream" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Missoula institution. Open until 11 PM. <strong>Order the Huckleberry.</strong> Montana's signature berry. You won't find it in Florida. This is a rite of passage.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=8120192744386252664" target="_blank">📍 Maps</a>
@@ -414,6 +432,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">☕ Morning — Last Coffee Ritual</div>
       <div class="sr">⭐ 4.6 · 340 reviews</div>
       <div class="ln">Black Coffee Roasting Co.</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEAIXz_y4BxcHx7oo2byvWOZodgBgIqQxluCzpyJZwSZsFpY6Xth888akL_QFhOpk4XcJ0JzVlHg2aSpuh6T-UjavHx7oK-GqBP7CakCfnMQAmyJCBt3OJ9nQT188BQgSdyFtlcGw=w800-h450-k-no" alt="Black Coffee Roasting Co." loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Sunday opens at 8 AM. Slow morning, great pastry, best espresso in Missoula. Take your time — you've earned it.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=11604902418976683904" target="_blank">📍 Maps</a>
@@ -425,6 +444,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🌿 Mid Morning — Stock Up</div>
       <div class="sr">⭐ 5.0 · 219 reviews</div>
       <div class="ln">Cheech & Chong's Dispensoria</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHpL_Hhi4hxasPZyQBOArfDxL4-BAcAcFpBsIZfj8WPf_tdrfnGXClzt8fiqFTFy0PxDIZkAdPNMb6mxJZs1jFwWCtVl9yziSPIwuX6Wn9Kde1h7nGf0jAxtTvF5XVLV71KZJjT1BBVxDxp=w800-h450-k-no" alt="Cheech & Chong's Dispensoria" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Perfect 5.0 rating. Huge selection, great prices, funky neon-and-lava-lamp vibe. Open daily 9 AM – 8 PM. Consume before flying.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=13231799009462438365" target="_blank">📍 Maps</a>
@@ -436,6 +456,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🛍 Afternoon — Browse</div>
       <div class="sr">⭐ 4.1 · 3,427 reviews</div>
       <div class="ln">Southgate Mall + SCHEELS</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG_alYPHFl96BuxT19om6iakcXSMYcaVrzsiJF3QjEuctzhMo_Qb-Wz7smZVcoCJNiXho1WNMVLQzSKhQG9fGAblfvkaQl0Usdk8NGDjfZBMmGpQdofz7SeY-Ze6jNSN6Vh06C_aWdZYy4=w800-h450-k-no" alt="Southgate Mall + SCHEELS" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">Montana's main mall. Flat floors, easy walking, great AC. SCHEELS inside is a massive Western sporting goods store unlike anything in Florida — worth the visit just to explore.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=3955415296847572181" target="_blank">📍 Maps</a>
@@ -446,6 +467,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🥩 5:00 PM — Farewell Dinner with Candice</div>
       <div class="sr">⭐ 4.6 · 127 reviews</div>
       <div class="ln">The Stables</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAExYziweKUv9kzYsZIqm0VlQjs9HlZx9gQFVmzYkjDME_UXe1PXdwLBgV0JF1EtnBpZAbTlZ07BBgSSFVWiIhg_yrWN6dRSSQYeKGzNUrnF9UVo7cLIudlSXOP9kXwyDs40OwpiUA=w800-h450-k-no" alt="The Stables" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">"Possibly the best steak I've ever had." Intimate, upscale. The right place for your last night with your sister. Filet, beef bourguignon, lamb. Open Sunday 5–9 PM. Reserve ahead.</div>
       <div class="al aw">📞 Reserve this table. It matters.</div>
       <div class="btns">
@@ -458,6 +480,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
       <div class="lt">🍦 7:30 PM — Last Scoop</div>
       <div class="sr">⭐ 4.8 · 583 reviews</div>
       <div class="ln">Sweet Peaks Ice Cream</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGITo0XUHpyfO992_Y3g86kKVAn7kX2ODDhgBeIlggxqHwuti_950TBLWBFcxQMYYDF_-o3ty_qfWrklhqudDj3Nir8eEP9976BYqUZEuSL-zf83Z0qnnO04XUukkbPZABe8sUdtKWyYQ9j=w800-h450-k-no" alt="Sweet Peaks Ice Cream" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
       <div class="lx">One final huckleberry scoop. Open until 11 PM. Then home early — you're up at 3:30 AM.</div>
       <div class="btns">
         <a class="btn bm" href="https://maps.google.com/?cid=7354317109739507169" target="_blank">📍 Maps</a>
@@ -518,6 +541,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🌟 THE Morning Spot</div>
     <div class="sr">⭐ 4.8 · 32 reviews</div>
     <div class="ln">Kulture Kava Lounge</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEU-W1Qapud4q1he8uiF4hXZyk81QGhw7FrHp1Boo75ynbB13fAfPKbsiRsKccBXcFHyk4vhrqqW7ZNTes0v4N0crNVES_yMax86MbK4QnDTEEp6QbhX2PXYoXuaviXHwr0akwi=w800-h450-k-no" alt="Kulture Kava Lounge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">420 N Higgins Ave · Downtown Missoula<br><br>
     "The best new coffee place in town, no doubt about it." Projects movies on the walls all day, massive couch space, tons of outlets, good WiFi. Huge inside — quiet enough to think, lively enough to feel alive. They serve both espresso and kava. The kava you prep yourself — they give you the cups and tools and show you how. A genuinely unique experience. Non-dairy options available.</div>
     <div class="al ak">🌊 <strong>What is kava?</strong> A natural root-based drink from the Pacific Islands. Calming, slightly numbing on the lips, zero alcohol. People describe it as relaxing without the fog. Great with morning coffee as a chaser. Tell them it's your first time — they'll walk you through it.</div>
@@ -563,6 +587,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">☕ Backup Coffee — Also Great</div>
     <div class="sr">⭐ 4.4 · 558 reviews</div>
     <div class="ln">Clyde Coffee</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFgrZrbaFTs9Odzbq-enyecA-el1ePm4EqSNvTbBc7YEEGzsmyDXjNtVyqqn0lS4pkOf4AEbcsjv_7dZgiZRHddRalh3XSyPOxns_tI0XgYNmdJP20BEtvptASvljm-_ldZwFU=w800-h450-k-no" alt="Clyde Coffee" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">Legendary sourdough avocado toast. Great lattes. 741 S Higgins Ave. Opens 6 AM on weekdays, 7 AM weekends. A different vibe — more neighborhood coffee shop energy.</div>
     <div class="btns">
       <a class="btn bm" href="https://maps.google.com/?cid=15489715278250547291" target="_blank">📍 Maps</a>
@@ -585,6 +610,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🌿 First Choice — Saturday</div>
     <div class="sr">⭐ 4.9 · 179 reviews</div>
     <div class="ln">Bloom Montana</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE2IpzRyaFsXkQI1pNDXv1TkOkiw3wUdmJ0Iyp2zCu4WdHbsPeEpoFFdpMZ7kwfjOlsMeej61_NmyGq3Nxob0gEn-wcuF6k7o6mKEcUwknpVt4Xlfpn6BfIN2BTUiofOCsdRrPc=w800-h450-k-no" alt="Bloom Montana" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">1001 N Russell St A · Missoula<br><br>
     Locally sourced products, knowledgeable staff who really know their inventory. Great deals on pre-rolls, concentrates, and edibles. Staff described as patient, helpful, and genuinely passionate. Best for a first visit — they'll guide you through what's right for your vibe. Open daily 9 AM – 8 PM.</div>
     <div class="btns">
@@ -598,6 +624,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🌿 Iconic Experience — Sunday</div>
     <div class="sr">⭐ 5.0 · 219 reviews</div>
     <div class="ln">Cheech & Chong's Dispensoria</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHpL_Hhi4hxasPZyQBOArfDxL4-BAcAcFpBsIZfj8WPf_tdrfnGXClzt8fiqFTFy0PxDIZkAdPNMb6mxJZs1jFwWCtVl9yziSPIwuX6Wn9Kde1h7nGf0jAxtTvF5XVLV71KZJjT1BBVxDxp=w800-h450-k-no" alt="Cheech & Chong's Dispensoria" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">1536 S Reserve St · Missoula<br><br>
     Perfect 5.0 rating — rare for anywhere. Green carpet walls, lava lamps, full-on retro psychedelic vibe. "Must see for anyone traveling through." Huge selection, great prices. There's also a downtown location at 109 W Main Street if you're already on Higgins. Open daily 9 AM – 8 PM.</div>
     <div class="btns">
@@ -631,6 +658,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🌊 On Your Route Friday — Hot Springs</div>
     <div class="sr">⭐ 4.0 · 1,114 reviews</div>
     <div class="ln">Lolo Hot Springs Pools Resort</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH4dxgJuF-BO4WHLCkpSzDDi_onZGu5qv0msJ0xVUpKdSEzYllWNEvPt948ijvQicNOlRmOIVv1-XB8oNZP64HJtu9m-YBu8a6dEFD4znUbJ4FzYlu980kygvxVhCvHM2exguwa=w800-h450-k-no" alt="Lolo Hot Springs Pools Resort" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">Natural geothermal hot springs 45 min from Missoula on US-12 — the same highway you're taking to meet Adam. Walk from the car to the pool in under 2 minutes. Warm mineral water, therapeutic, totally flat access. Open 10 AM – 10 PM daily. Best stop of the trip for your body.</div>
     <div class="btns">
       <a class="btn bm" href="https://maps.google.com/?place_id=ChIJM4Y0e1d-XlMRc9p30jFvte0" target="_blank">📍 Maps</a>
@@ -642,6 +670,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🛁 Float Tank + Sauna + Massage</div>
     <div class="sr">⭐ 4.9 · 168 reviews</div>
     <div class="ln">Float Missoula</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE1SsvdhD1H4f8vMqG_WC_p2v7xHW7wEVlkPlR0qGMLg3U7AFSALvdkmxV9EF-r-7b7v5dOUcYo2r9EIazrINHeZPtUl5tv5F_zIVW5P9wY0eO2oOjjr377ROoC54O0TsLCAVYRaoT4w_j2=w800-h450-k-no" alt="Float Missoula" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">521 S Higgins Ave — right in downtown Missoula.<br><br>
     Float tanks: you float effortlessly on super-saturated salt water (higher than the Dead Sea). Zero gravity on your body. Zero pressure on your hip. Completely silent and dark. People with chronic pain and hip issues describe it as the most relief they've felt in years. Also has sauna, cold plunge, and massage by Brian — reviewers call him "the best in Missoula." <strong>Book ahead.</strong> Open Mon–Fri + Sunday 10 AM – 7 PM.</div>
     <div class="al at">💧 <strong>Float tanks + hip issues:</strong> The buoyancy eliminates all joint compression. Total decompression. If your hip has been bothering you — try this. You'll thank yourself.</div>
@@ -655,6 +684,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">💆 Full Spa Experience</div>
     <div class="sr">⭐ 5.0 · 402 reviews</div>
     <div class="ln">Soma — Massage & Wellness</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEjhq2sG_6GaXP1qfgT1bV2aImgL8ZEhw2SIv7gt1uFpjElNCQB_E4BvDEL_bEniAu5ND-FF19QqzjMBoQNNTc-SMsykoewbppaBtV3YYxuoLWkz2mN4RpXUz0RJ8Yh6FJVUI3G=w800-h450-k-no" alt="Soma — Massage & Wellness" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">1701 South Ave W · Missoula<br><br>
     Perfect 5.0 stars with 402 reviews. "From the moment I walked in, the outside world melted away." Full spa — infrared sauna, deep tissue massage, facials, beautiful lush interior. Open daily 9 AM – 9:30 PM. Nick and Elizabeth are the standout therapists. Ask for deep tissue + relaxation combo. Book ahead.</div>
     <div class="btns">
@@ -667,6 +697,7 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🧖 Quick Massage — Walk-Ins Welcome</div>
     <div class="sr">⭐ 4.8 · 41 reviews</div>
     <div class="ln">Asian BZ Spa</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF-Ab_6BycwZR4S02hPv3ZUMxEMz1bFA0nLuaLQugdVUflOj_82Wu2Mz41WBhNJNVNlMNjyruoR5JwO9zeteOUQpapnmCNzxcTx2GWf-_93BABkCkqzD-4g3ZTQie0ShprXxi2pkg=w800-h450-k-no" alt="Asian BZ Spa" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">2412 River Rd · Missoula<br><br>
     Open every day including weekends, 9:30 AM – 9:30 PM. Walk-ins usually accommodated. Ask for Anna — "fabulous, got me right in, worked out all the knots." Good option if you want something same-day without booking ahead.</div>
     <div class="btns">
@@ -679,11 +710,112 @@ body{background:var(--bg);color:var(--cream);font-family:var(--sans);min-height:
     <div class="lt">🌋 Elevated Spa — Red Light + Sauna</div>
     <div class="sr">⭐ 5.0 · 54 reviews</div>
     <div class="ln">PEAK Wellness Spa</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGtJBDxX0Z-DVBryuolN1cF80mNHTsfcmthGZYg4pcZtrpcR39Pyy5btMO8kK1NyplbtjqhjwBkFNs3ikxBER_Ov7AbZNs3Q21NVv1Yw7jFu9KVks6978leIsRVAEolaLlU-OtFUqj0qdz4=w800-h450-k-no" alt="PEAK Wellness Spa" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div class="lx">5000 Blue Mountain Rd · Missoula<br><br>
     Perfect 5.0 rating. Red light therapy, infrared sauna, PEMF therapy, cold plunge, compression therapy, deep tissue massage. "The cold plunge adjustment made a huge difference." More clinical/wellness-focused than a typical spa. Great for actual body recovery. Open Mon–Thu + Sunday.</div>
     <div class="btns">
       <a class="btn bm" href="https://maps.google.com/?place_id=ChIJneCOdArTXVMRhBhQWQVefd8" target="_blank">📍 Maps</a>
       <a class="btn bc" href="tel:+14062212512">📞 406-221-2512</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= LIVE MUSIC ======= -->
+<div class="sec" id="s-music">
+  <div class="mu-hero">
+    <h2>🎵 Live Music</h2>
+    <p>Missoula punches way above its weight for live music. Here's what's happening July 4th weekend — right when you're in town.</p>
+  </div>
+
+  <div class="al ag">🗓 <strong>Your window:</strong> Friday July 3 through Sunday July 5. Missoula treats the 4th like a full weekend celebration.</div>
+
+  <div class="divr"><span>Friday, July 3</span></div>
+
+  <div class="loc">
+    <div class="lt">🎵 Holiday Friday Night</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7TwTeg21iziWHITTtCLKMdPbR4dzQvyC-upuRrUuk2SS_4LUk2a9uKiPiMxfU47t3KfB3WqdKtbbQp2RkeVg_eHkMgXmpvXTp_I7CsuF4aoyIt79-ZI2lPjYhd5kLhENbsyf6=w800-h450-k-no" alt="Draught Works Brewery" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <div class="ln">Draught Works Brewery</div>
+    <div class="lx">Draught Works regularly books live music on summer Friday and Saturday nights — especially around holidays. Already on your Day 1 itinerary. Check their Facebook page closer to the date for the July 3rd act.</div>
+    <div class="al ag">📱 Check Facebook for exact act playing July 3rd.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?cid=7924098703816177472" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="https://www.facebook.com/draughtworks" target="_blank">Facebook →</a>
+      <a class="btn bc" href="tel:+14065411592">📞 Call</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🎸 Other Friday Shows — Check Logjam</div>
+    <div class="ln">Top Hat · The Wilma · KettleHouse</div>
+    <div class="lx">Logjam Presents books Missoula's three main concert venues. Top Hat is an intimate downtown bar. The Wilma is a 1,400-seat historic theater. KettleHouse is an outdoor amphitheater. Check their calendar for July 3rd shows — holiday weekends usually have great lineups.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://logjampresents.com/calendar/" target="_blank">📅 Logjam Calendar</a>
+      <a class="btn bc" href="https://maps.google.com/?q=Top+Hat+Lounge+Missoula+MT" target="_blank">📍 Top Hat Maps</a>
+    </div>
+  </div>
+
+  <div class="divr"><span>Saturday, July 4 — Independence Day</span></div>
+
+  <div class="loc">
+    <div class="lt">🎆 4th of July Fireworks — FREE</div>
+    <div class="sr">⭐ Missoula's Biggest Annual Event</div>
+    <div class="ln">Caras Park — Clark Fork Riverfront</div>
+    <div class="lx">Missoula's fireworks are launched over the Clark Fork River from Caras Park — one of the most beautiful 4th of July settings in the West. Live music and food vendors lead up to the show. <strong>5-minute flat walk from Candice's place on Great Northern Ave.</strong> Free. Get there by 8 PM for the best riverfront spots.</div>
+    <div class="al at">🎇 Fireworks start at dark — approximately 10 PM. No tickets needed.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?q=Caras+Park+Missoula+MT" target="_blank">📍 Caras Park Maps</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🍺 Live Music · 7:00 – 9:00 PM</div>
+    <div class="sr">⭐ 4.7 · 392 reviews</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7TwTeg21iziWHITTtCLKMdPbR4dzQvyC-upuRrUuk2SS_4LUk2a9uKiPiMxfU47t3KfB3WqdKtbbQp2RkeVg_eHkMgXmpvXTp_I7CsuF4aoyIt79-ZI2lPjYhd5kLhENbsyf6=w800-h450-k-no" alt="Draught Works Brewery" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <div class="ln">Draught Works Brewery</div>
+    <div class="lx">Saturday live music is a weekly staple at Draught Works — 7–9 PM. Perfect sequencing: catch live music here from 7–9 PM, then walk 10 minutes to Caras Park for the fireworks at 10 PM. Best of both worlds on the 4th.</div>
+    <div class="al ag">🎵 Check socials for the July 4th act. Holiday weekends bring bigger names.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?cid=7924098703816177472" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="https://www.facebook.com/draughtworks" target="_blank">Facebook →</a>
+    </div>
+  </div>
+
+  <div class="divr"><span>Sunday, July 5</span></div>
+
+  <div class="loc">
+    <div class="lt">🎷 Sunday Jazz · 6:00 – 8:00 PM</div>
+    <div class="sr">⭐ 4.7 · 392 reviews</div>
+      <img class="loc-thumb" src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7TwTeg21iziWHITTtCLKMdPbR4dzQvyC-upuRrUuk2SS_4LUk2a9uKiPiMxfU47t3KfB3WqdKtbbQp2RkeVg_eHkMgXmpvXTp_I7CsuF4aoyIt79-ZI2lPjYhd5kLhENbsyf6=w800-h450-k-no" alt="Draught Works Brewery" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+    <div class="ln">Draught Works Brewery — Sunday Jazz</div>
+    <div class="lx">Every Sunday evening Draught Works hosts the <strong>Missoula Jazz Collective</strong> — a rotating ensemble of the valley's best jazz musicians. No cover charge. Your last full evening in Montana deserves cold beer, live jazz, and mountain air. Go early for a patio seat.</div>
+    <div class="al at">🎵 Missoula Jazz Collective · Sunday July 5 · 6–8 PM · No cover</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?cid=7924098703816177472" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="tel:+14065411592">📞 406-541-1592</a>
+    </div>
+  </div>
+
+  <div class="loc">
+    <div class="lt">🎸 Live Show · Sunday, July 5</div>
+    <div class="ln">Top Hat Lounge</div>
+    <div class="lx"><strong>Saint of Soldiers</strong> at the Top Hat — Missoula's legendary intimate music bar on Higgins Ave, right in the heart of downtown. Great sound, great sightlines, true local venue energy. Check tophatmissoula.com for set times and door charge.</div>
+    <div class="al ag">🎟 Call ahead for set time and cover charge.</div>
+    <div class="btns">
+      <a class="btn bm" href="https://maps.google.com/?q=Top+Hat+Lounge+Missoula+MT" target="_blank">📍 Maps</a>
+      <a class="btn bc" href="https://tophatmissoula.com" target="_blank">🌐 Top Hat Site</a>
+      <a class="btn bc" href="tel:+14065432003">📞 406-543-2003</a>
+    </div>
+  </div>
+
+  <div class="al aw">🎶 <strong>Just missed it:</strong> Widespread Panic plays KettleHouse Amphitheater July 7–8 — two days after your trip ends. Bucket-list outdoor show under Montana skies. Worth noting for a future trip.</div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:12px">
+    <div class="eye">Find More Shows</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.8;margin-top:6px">
+      <div>📅 <a href="https://logjampresents.com/calendar/" target="_blank" style="color:var(--gold);text-decoration:none">logjampresents.com/calendar</a> — Top Hat, Wilma &amp; KettleHouse</div>
+      <div>🎵 <a href="https://www.draughtworks.com" target="_blank" style="color:var(--gold);text-decoration:none">draughtworks.com</a> — Weekly live music schedule</div>
+      <div>🔍 Search <strong>"Missoula live music July 4 2026"</strong> to catch anything new added closer to the date</div>
     </div>
   </div>
 
